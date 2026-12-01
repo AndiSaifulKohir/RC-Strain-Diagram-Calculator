@@ -62,5 +62,5 @@ MIT — see [LICENSE](LICENSE).
 ## Deploy (Cloudflare Workers)
 
 Live at https://asaiko.work/rcsd-calculator/. Cloudflare Workers Builds runs `npx wrangler deploy` on every push to `main`.
-`wrangler.jsonc` runs `node scripts/build-cloudflare.mjs`, which copies the site into `dist/rcsd-calculator/`, and sets the routes `asaiko.work/rcsd-calculator*` and (during the domain move) `asaiko.org/rcsd-calculator*`.
+`wrangler.jsonc` runs `node scripts/build-cloudflare.mjs`, which copies the site into `dist/rcsd-calculator/`, and sets the route `asaiko.work/rcsd-calculator*`. Old `asaiko.org` addresses are redirected by a Cloudflare Redirect Rule.
 When you add a new file the site needs, add it to the list in `scripts/build-cloudflare.mjs`.
