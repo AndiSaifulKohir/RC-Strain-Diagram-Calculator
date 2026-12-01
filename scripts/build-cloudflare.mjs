@@ -1,4 +1,4 @@
-// Copies the static site into dist/rcsd-calculator/ so Cloudflare serves it at asaiko.org/rcsd-calculator/.
+// Copies the static site into dist/rcsd-calculator/ so Cloudflare serves it at asaiko.work/rcsd-calculator/.
 // Run automatically by `wrangler deploy` (see wrangler.jsonc > build.command).
 import { cpSync, rmSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';

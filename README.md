@@ -3,11 +3,11 @@
 A small tool for solving and drawing the reinforced-concrete strain
 diagram used when estimating crack length / beam performance.
 
-**Live web version:** _[RC-Strain-Diagram-Calculator](https://andisaifulkohir.github.io/RC-Strain-Diagram-Calculator/)_
+**Live web version:** _[RC-Strain-Diagram-Calculator](https://asaiko.work/rcsd-calculator/)_
 
 The Quick access menu is shared with the portfolio homepage and FBD Solver and
 requires an internet connection. It loads from
-`https://andisaifulkohir.github.io/assets/`; update
+`/assets/` on asaiko.work; update
 `assets/quick-access.html` in the homepage project to change the menu for all
 three pages.
 
@@ -61,6 +61,6 @@ MIT — see [LICENSE](LICENSE).
 
 ## Deploy (Cloudflare Workers)
 
-Live at https://asaiko.org/rcsd-calculator/. Cloudflare Workers Builds runs `npx wrangler deploy` on every push to `main`.
-`wrangler.jsonc` runs `node scripts/build-cloudflare.mjs`, which copies the site into `dist/rcsd-calculator/`, and sets the route `asaiko.org/rcsd-calculator*`.
+Live at https://asaiko.work/rcsd-calculator/. Cloudflare Workers Builds runs `npx wrangler deploy` on every push to `main`.
+`wrangler.jsonc` runs `node scripts/build-cloudflare.mjs`, which copies the site into `dist/rcsd-calculator/`, and sets the routes `asaiko.work/rcsd-calculator*` and (during the domain move) `asaiko.org/rcsd-calculator*`.
 When you add a new file the site needs, add it to the list in `scripts/build-cloudflare.mjs`.
