@@ -11,6 +11,27 @@ requires an internet connection. It loads from
 `assets/quick-access.html` in the homepage project to change the menu for all
 three pages.
 
+## Language (ID | EN)
+
+The page is written in Indonesian and switches to English with the `ID | EN`
+button next to the theme toggle. The button, auto-detection, and the `bahasa`
+cookie come from `/assets/js/bahasa.js` on asaiko.work (see the homepage
+README, section "Bahasa (ID | EN)"); the texts for this page live in
+`RCSD-bahasa.js` as `{ id, en }` pairs.
+
+- Static text: give the element `data-i18n="key"` (or
+  `data-i18n-attr="aria-label:key"`) and add the key to `RCSD-bahasa.js`. The
+  Indonesian text in `index.html` must match the dictionary exactly.
+- Text made by `RCSD-calculator.js` (errors, results, strain-point labels):
+  use `t("key", { name: value })`; it is redrawn on the `bahasa:ganti` event.
+- The downloaded AutoLISP script stays in English.
+
+Run the checks (PowerShell, from this folder):
+
+```powershell
+node --test "tests/*.test.js"
+```
+
 ## What it does
 
 - Enter any 2 of εc, εd, Lcr (plus d, H, εfr) — the third is solved for you.
@@ -27,6 +48,8 @@ three pages.
 | `index.html`           | Web calculator interface and live preview                                   |
 | `RCSD-calculator.css`  | Calculator-specific styling; shared design tokens load from the main site   |
 | `RCSD-calculator.js`   | Calculator logic and AutoLISP export                                        |
+| `RCSD-bahasa.js`       | Indonesian / English texts for the web page                                 |
+| `tests/`               | `node --test` checks for the language dictionary                            |
 | `strain_input_form.py` | Desktop version (tkinter GUI), same math, can also send to AutoCAD directly |
 | `requirements-desktop.txt`| Python packages needed for the desktop version                              |
 

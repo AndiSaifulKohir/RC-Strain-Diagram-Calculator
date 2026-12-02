@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,21 +11,24 @@
     document.documentElement.setAttribute("data-theme", "dark");
   }
 </script>
+<!-- Bahasa ID | EN: tombol dan deteksi dari asaiko.work, kamus di RCSD-bahasa.js -->
+<script src="/assets/js/bahasa.js"></script>
+<script src="RCSD-bahasa.js"></script>
 <link rel="stylesheet" href="RCSD-calculator.css" />
 </head>
 <body>
 
 <header>
   <div class="header-top">
-    <a class="logo" href="/" aria-label="andisaifulkohir home">andisaifulkohir<span>.</span></a>
+    <a class="logo" href="/" aria-label="Beranda andisaifulkohir" data-i18n-attr="aria-label:logo.beranda">andisaifulkohir<span>.</span></a>
     <div class="header-controls">
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti ke mode gelap" aria-pressed="false">
         <span id="theme-icon" aria-hidden="true">☾</span>
       </button>
     </div>
   </div>
   <h1>RC Strain Diagram Calculator</h1>
-  <p>Fill in any two of εc, εd, or Lcr; the third is solved. Sliders preserve Lcr when it is one of your inputs.</p>
+  <p data-i18n="intro">Isi dua dari εc, εd, atau Lcr; nilai ketiga dihitung otomatis. Slider mempertahankan Lcr bila Lcr termasuk input Anda.</p>
 </header>
 
 <main>
@@ -33,58 +36,56 @@
     <div id="error" role="alert" aria-live="polite"></div>
 
     <div class="field">
-      <label for="eps_c">εc <span class="hint">compression strain at top fiber</span></label>
+      <label for="eps_c">εc <span class="hint" data-i18n="petunjuk.epsC">regangan tekan di serat atas</span></label>
       <input id="eps_c" value="0.003">
       <div class="slider-control">
-        <input id="eps_c_slider" type="range" min="0" max="0.01" step="0.00001" aria-label="Adjust εc">
+        <input id="eps_c_slider" type="range" min="0" max="0.01" step="0.00001" aria-label="Atur εc" data-i18n-attr="aria-label:slider.epsC">
         <output id="eps_c_slider_value" for="eps_c_slider">0.003000</output>
       </div>
     </div>
     <div class="field">
-      <label for="eps_d">εd <span class="hint">tension strain at effective depth</span></label>
+      <label for="eps_d">εd <span class="hint" data-i18n="petunjuk.epsD">regangan tarik pada tinggi efektif</span></label>
       <input id="eps_d" value="420/200000">
       <div class="slider-control">
-        <input id="eps_d_slider" type="range" min="0" max="0.02" step="0.00001" aria-label="Adjust εd">
+        <input id="eps_d_slider" type="range" min="0" max="0.02" step="0.00001" aria-label="Atur εd" data-i18n-attr="aria-label:slider.epsD">
         <output id="eps_d_slider_value" for="eps_d_slider">0.002100</output>
       </div>
     </div>
-    <button type="button" id="addStrainPointBtn" class="add-point-button">+ Add strain point</button>
+    <button type="button" id="addStrainPointBtn" class="add-point-button" data-i18n="titik.tambah">+ Tambah titik regangan</button>
     <div id="strainPoints"></div>
     <div class="field">
-      <label for="d">d <span class="hint">effective depth</span></label>
+      <label for="d">d <span class="hint" data-i18n="petunjuk.d">tinggi efektif</span></label>
       <input id="d" value="212.5">
     </div>
     <div class="field">
-      <label for="H">H <span class="hint">total height</span></label>
+      <label for="H">H <span class="hint" data-i18n="petunjuk.H">tinggi total</span></label>
       <input id="H" value="250">
     </div>
     <div class="field">
-      <label for="eps_fr">εfr <span class="hint">cracking strain</span></label>
+      <label for="eps_fr">εfr <span class="hint" data-i18n="petunjuk.epsFr">regangan retak</span></label>
       <input id="eps_fr" value="0.62/4700">
     </div>
     <div class="field blank">
-      <label for="lcr">Lcr <span class="hint">crack length</span></label>
+      <label for="lcr">Lcr <span class="hint" data-i18n="petunjuk.lcr">panjang retak</span></label>
       <input id="lcr" value="">
     </div>
     <div class="field">
-      <label for="scale">scale <span class="hint">horizontal strain multiplier, drawing only</span></label>
+      <label for="scale">scale <span class="hint" data-i18n="petunjuk.skala">pengali regangan horizontal, hanya untuk gambar</span></label>
       <input id="scale" value="10000">
     </div>
 
     <div class="results" id="results" aria-live="polite">—</div>
 
-    <button id="downloadBtn">Download drawing script (.lsp)</button>
-    <div class="download-note">AutoLISP — drag and drop the downloaded file onto the AutoCAD drawing window and it draws immediately. APPLOAD also runs it automatically; no command typing is needed.</div>
+    <button id="downloadBtn" data-i18n="unduh.tombol">Unduh skrip gambar (.lsp)</button>
+    <div class="download-note" data-i18n="unduh.catatan">AutoLISP — seret dan lepas file yang diunduh ke jendela gambar AutoCAD, dan diagram langsung tergambar. APPLOAD juga menjalankannya otomatis; tidak perlu mengetik perintah.</div>
   </section>
 
   <section class="panel diagram-panel">
-    <div class="diagram-title">
-      Live preview
-    </div>
-    <div class="diagram-scroll" tabindex="0" aria-label="Scrollable live strain diagram">
+    <div class="diagram-title" data-i18n="diagram.judul">Pratinjau langsung</div>
+    <div class="diagram-scroll" tabindex="0" aria-label="Diagram regangan langsung yang dapat digulir" data-i18n-attr="aria-label:diagram.gulir">
       <svg id="diagram" viewBox="0 0 700 850" xmlns="http://www.w3.org/2000/svg"></svg>
     </div>
-    <div class="citation">Strain-diagram relationship based on: Djamaluddin et al., <em>ETASR</em> vol. 16, no. 1, 2026 — <a href="https://doi.org/10.48084/etasr.15826" target="_blank" rel="noopener">doi.org/10.48084/etasr.15826</a></div>
+    <div class="citation"><span data-i18n="kutipan">Hubungan diagram regangan berdasarkan:</span> Djamaluddin et al., <em>ETASR</em> vol. 16, no. 1, 2026 — <a href="https://doi.org/10.48084/etasr.15826" target="_blank" rel="noopener">doi.org/10.48084/etasr.15826</a></div>
   </section>
 </main>
 

@@ -1,3 +1,8 @@
+// Teks ID | EN dari RCSD-bahasa.js (bahasa aktif dipilih /assets/js/bahasa.js).
+function t(kunci, nilai){
+  return window.RCSDBahasa ? window.RCSDBahasa.t(kunci, nilai) : kunci;
+}
+
 // ---------------------------------------------------------
 // Parse "3/1000" or "0.003" into a plain float. (The web
 // preview only needs to look right; the downloaded AutoLISP
@@ -18,22 +23,22 @@ function parseNum(text){
 // Solving triangle formula.
 // ---------------------------------------------------------
 function solveTriangle(eps_c, eps_d, d, H, lcr, eps_fr){
-  if(eps_fr === null) throw new Error("εfr is required — Lcr is measured from the εfr crossing point.");
+  if(eps_fr === null) throw new Error(t("galat.epsFr"));
   const filled = [eps_c, eps_d, lcr].filter(v => v !== null).length;
-  if(filled !== 2) throw new Error("Fill exactly 2 of: εc, εd, Lcr (leave the third blank).");
+  if(filled !== 2) throw new Error(t("galat.duaDariTiga"));
 
   if(eps_c !== null && eps_d !== null){
     // nothing to solve here yet
   } else if(eps_c !== null && lcr !== null){
     const y_fr = H - lcr;
-    if(y_fr === 0) throw new Error("H - Lcr came out to 0 — check Lcr/H.");
+    if(y_fr === 0) throw new Error(t("galat.hMinLcrNol"));
     eps_d = d * (eps_c + eps_fr) / y_fr - eps_c;
   } else if(eps_d !== null && lcr !== null){
     const y_fr = H - lcr;
-    if(d === y_fr) throw new Error("d equals H-Lcr — check Lcr/H.");
+    if(d === y_fr) throw new Error(t("galat.dSamaHMinLcr"));
     eps_c = (y_fr * eps_d - d * eps_fr) / (d - y_fr);
   } else {
-    throw new Error("Need at least one of εc/εd, plus Lcr, d, H, and εfr.");
+    throw new Error(t("galat.kurangInput"));
   }
 
   const c = d * eps_c / (eps_c + eps_d);
@@ -45,10 +50,10 @@ function solveTriangle(eps_c, eps_d, d, H, lcr, eps_fr){
 
 function strainAtDepth(depth, solved){
   if(!Number.isFinite(depth) || depth < 0 || depth > solved.H){
-    throw new Error("Strain point depths must be between 0 and H, measured from the top.");
+    throw new Error(t("galat.kedalamanTitik"));
   }
   if(!Number.isFinite(solved.d) || solved.d <= 0){
-    throw new Error("d must be greater than 0 to calculate strain at a depth.");
+    throw new Error(t("galat.dNol"));
   }
   return solved.eps_c - (solved.eps_c + solved.eps_d) * depth / solved.d;
 }
@@ -300,7 +305,7 @@ function recalc(){
     const lcr = parseNum(raw.lcr);
     const scale = parseNum(raw.scale) || 10000;
 
-    if(d === null || H === null) throw new Error("d and H are always required.");
+    if(d === null || H === null) throw new Error(t("galat.dH"));
 
     const solved = solveTriangle(eps_c, eps_d, d, H, lcr, eps_fr);
     const measurementColors = [getThemeColor("--diagram-lcr")];
@@ -330,7 +335,7 @@ function recalc(){
       `<span>eps_d</span> = ${solved.eps_d.toFixed(6)}` +
       (measurementPoints.length
         ? "<br>" + measurementPoints.map(point =>
-          `<span>${point.name} at ${point.depth} mm</span> = ${point.strain.toFixed(6)}`
+          `<span>${t("titik.hasil", { nama: point.name, kedalaman: point.depth })}</span> = ${point.strain.toFixed(6)}`
         ).join("<br>")
         : "");
 
@@ -347,7 +352,7 @@ const themeIcon = document.getElementById("theme-icon");
 
 function updateThemeToggle(isDark){
   themeToggle.setAttribute("aria-pressed", String(isDark));
-  themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+  themeToggle.setAttribute("aria-label", t(isDark ? "tema.keTerang" : "tema.keGelap"));
   themeIcon.textContent = isDark ? "☀" : "☾";
 }
 
@@ -412,9 +417,11 @@ document.getElementById("addStrainPointBtn").addEventListener("click", () => {
   row.innerHTML =
     `<div class="field">` +
       `<label for="${inputId}"></label>` +
-      `<input id="${inputId}" class="measurement-depth" type="number" min="0" step="any" placeholder="Depth in mm">` +
+      `<input id="${inputId}" class="measurement-depth" type="number" min="0" step="any" data-i18n-attr="placeholder:titik.placeholder">` +
     `</div>` +
-    `<button type="button" class="remove-point-button" aria-label="Remove strain point">×</button>`;
+    `<button type="button" class="remove-point-button" data-i18n-attr="aria-label:titik.hapus">×</button>`;
+  row.querySelector("input").placeholder = t("titik.placeholder");
+  row.querySelector("button").setAttribute("aria-label", t("titik.hapus"));
   strainPoints.appendChild(row);
   updateStrainPointLabels();
   recalc();
@@ -434,7 +441,7 @@ function updateStrainPointLabels(){
   Array.from(strainPoints.children).forEach((row, index) => {
     const name = `εs${index + 1}`;
     row.dataset.pointName = name;
-    row.querySelector("label").textContent = `${name} depth`;
+    row.querySelector("label").textContent = t("titik.label", { nama: name });
   });
 }
 
@@ -459,7 +466,7 @@ function updateStrainPointLabels(){
 
 document.getElementById("downloadBtn").addEventListener("click", () => {
   if(!window._lastRaw){
-    document.getElementById("error").textContent = "Fix the input error above first.";
+    document.getElementById("error").textContent = t("galat.perbaikiDulu");
     return;
   }
   const script = buildScript(window._lastRaw);
@@ -470,6 +477,13 @@ document.getElementById("downloadBtn").addEventListener("click", () => {
   a.download = "draw_strain.lsp";
   a.click();
   URL.revokeObjectURL(url);
+});
+
+// Ganti bahasa: teks statis diganti oleh bahasa.js; teks buatan skrip digambar ulang di sini.
+document.addEventListener("bahasa:ganti", () => {
+  updateThemeToggle(document.documentElement.getAttribute("data-theme") === "dark");
+  updateStrainPointLabels();
+  recalc();
 });
 
 recalc();
