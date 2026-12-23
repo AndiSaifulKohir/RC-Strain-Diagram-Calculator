@@ -49,6 +49,7 @@ node --test "tests/*.test.js"
 | `RCSD-calculator.css`  | Calculator-specific styling; shared design tokens load from the main site   |
 | `RCSD-calculator.js`   | Calculator logic and AutoLISP export                                        |
 | `RCSD-bahasa.js`       | Indonesian / English texts for the web page                                 |
+| `favicon.svg`, `apple-touch-icon.png` | Icon copies; the masters live in `ikon/` of the homepage repo |
 | `tests/`               | `node --test` checks for the language dictionary                            |
 | `strain_input_form.py` | Desktop version (tkinter GUI), same math, can also send to AutoCAD directly |
 | `requirements-desktop.txt`| Python packages needed for the desktop version                              |
