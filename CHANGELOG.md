@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 - The web page now has its own tab and home screen icon.
+- Colours, corners, logo and theme icon now match asaiko.work; button text is
+  readable in dark mode.
 
 ## [1.1.0] - 2026-12-02
 

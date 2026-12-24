@@ -4,11 +4,14 @@
   --surface: #ffffff;
   --surface-muted: #eef5fc;
   --text: #152235;
-  --text-muted: #66758a;
+  --text-muted: #5b6a7f;
   --border: #dce7f2;
   --blue: #1769aa;
   --blue-dark: #0e4f83;
   --blue-soft: #e2f0fc;
+  --on-blue: #ffffff;
+  --danger: #b3261e;
+  --danger-soft: #fbe6e3;
   --shadow: 0 18px 45px rgba(29, 77, 115, 0.1);
   --diagram-line: #718096;
   --diagram-eps-c: #218653;
@@ -31,6 +34,9 @@
   --blue: #5aabeb;
   --blue-dark: #86c5f3;
   --blue-soft: #183950;
+  --on-blue: #0d141c;
+  --danger: #f2736b;
+  --danger-soft: #3d1f1d;
   --shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
   --diagram-line: #aab9c8;
   --diagram-eps-c: #8fe3a0;
@@ -115,8 +121,8 @@ header {
 .logo:hover { color: var(--blue); }
 
 .theme-toggle {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   border: 1px solid var(--border);
@@ -132,6 +138,27 @@ header {
   border-color: var(--blue);
   background: var(--surface-muted);
   transform: rotate(12deg);
+}
+
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-icon-moon { display: block; }
+.theme-icon-sun,
+:root[data-theme="dark"] .theme-icon-moon { display: none; }
+:root[data-theme="dark"] .theme-icon-sun { display: block; }
+
+/* The Quick access button comes from asaiko.work at 38px; match the homepage header. */
+.header-controls button.quick-sidebar-toggle:not(.theme-toggle) {
+  width: 44px;
+  height: 44px;
+}
+
+.header-controls .quick-sidebar-toggle > span:first-child {
+  width: 16px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--blue);
+  box-shadow: 0 -5px 0 var(--blue), 0 5px 0 var(--blue);
+  font-size: 0;
 }
 
 header h1 {
@@ -240,9 +267,9 @@ button:not(.theme-toggle) {
   min-height: 44px;
   padding: 11px 18px;
   border: 1px solid var(--blue);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--blue);
-  color: #fff;
+  color: var(--on-blue);
   cursor: pointer;
   font-size: 0.9rem;
   font-weight: 650;
@@ -332,7 +359,7 @@ button:not(.theme-toggle):focus-visible {
 #error {
   min-height: 0;
   margin-bottom: 12px;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 0.85rem;
   font-weight: 500;
   transition: all 0.2s ease;
@@ -340,13 +367,8 @@ button:not(.theme-toggle):focus-visible {
 
 #error:not(:empty) {
   padding: 10px 14px;
-  background: rgba(180, 35, 24, 0.08);
-  color: #b42318;
-}
-
-:root[data-theme="dark"] #error:not(:empty) {
-  background: rgba(255, 155, 146, 0.12);
-  color: #ff9b92;
+  background: var(--danger-soft);
+  color: var(--danger);
 }
 
 .download-note,
