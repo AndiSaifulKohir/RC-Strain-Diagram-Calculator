@@ -348,12 +348,10 @@ function recalc(){
 }
 
 const themeToggle = document.getElementById("theme-toggle");
-const themeIcon = document.getElementById("theme-icon");
 
 function updateThemeToggle(isDark){
   themeToggle.setAttribute("aria-pressed", String(isDark));
   themeToggle.setAttribute("aria-label", t(isDark ? "tema.keTerang" : "tema.keGelap"));
-  themeIcon.textContent = isDark ? "☀" : "☾";
 }
 
 updateThemeToggle(document.documentElement.getAttribute("data-theme") === "dark");
