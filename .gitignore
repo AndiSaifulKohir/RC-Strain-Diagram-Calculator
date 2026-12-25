@@ -27,3 +27,6 @@ Thumbs.db
 id_rsa
 id_ed25519
 *.ppk
+
+# Cloudflare Wrangler cache (contains account details)
+.wrangler/
