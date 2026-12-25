@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-25
+
+- The page footer shows the version, taken from this file when the site is built.
+- A diagram wider than the screen fades at its edge and says it can be scrolled
+  sideways.
 - The web page now has its own tab and home screen icon.
 - Colours, corners, logo and theme icon now match asaiko.work; button text is
   readable in dark mode.

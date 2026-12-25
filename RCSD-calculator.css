@@ -481,3 +481,17 @@ svg {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Footer: nomor versi diisi scripts/build-cloudflare.mjs */
+.kaki { padding: 0 20px 28px; color: var(--text-muted); font-size: 0.8rem; text-align: center; }
+
+/* Petunjuk geser (gulir.js): tepi memudar selama masih ada lanjutannya */
+[data-geser~="kanan"] { --pudar-kanan: 48px; }
+[data-geser~="kiri"] { --pudar-kiri: 48px; }
+[data-geser~="kanan"], [data-geser~="kiri"] { -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--pudar-kiri, 0px), #000 calc(100% - var(--pudar-kanan, 0px)), transparent); mask-image: linear-gradient(to right, transparent, #000 var(--pudar-kiri, 0px), #000 calc(100% - var(--pudar-kanan, 0px)), transparent); }
+.tanda-geser { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-bottom: 8px; color: var(--text-muted); font-size: 0.8rem; font-weight: 500; line-height: 1.4; transition: opacity 0.25s; }
+.tanda-geser[hidden] { display: none; }
+.tanda-geser.selesai { opacity: 0; }
+.tanda-geser svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; animation: ayun-geser 1.4s ease-in-out 4; }
+@keyframes ayun-geser { 50% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) { .tanda-geser svg { animation: none; } }
