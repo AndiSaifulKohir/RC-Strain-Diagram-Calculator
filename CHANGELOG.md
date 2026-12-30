@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-31
+
+- Version history page for visitors at `changelog/`, in Indonesian and English,
+  linked from the footer.
+
 ## [1.2.0] - 2026-12-25
 
 - The page footer shows the version, taken from this file when the site is built.

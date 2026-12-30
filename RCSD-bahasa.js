@@ -10,6 +10,7 @@
     "tema.keGelap": { id: "Ganti ke mode gelap", en: "Switch to dark mode" },
     "tema.keTerang": { id: "Ganti ke mode terang", en: "Switch to light mode" },
     "logo.beranda": { id: "Beranda asaiko.work", en: "asaiko.work home" },
+    "riwayat": { id: "Riwayat versi", en: "Version history" },
     "intro": {
       id: "Isi dua dari εc, εd, atau Lcr; nilai ketiga dihitung otomatis. Slider mempertahankan Lcr bila Lcr termasuk input Anda.",
       en: "Fill in any two of εc, εd, or Lcr; the third is solved. Sliders preserve Lcr when it is one of your inputs.",
