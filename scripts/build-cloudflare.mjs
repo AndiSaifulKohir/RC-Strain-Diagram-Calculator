@@ -4,7 +4,7 @@ import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path';
 
 const out = join('dist', 'rcsd-calculator');
-const files = ['index.html', 'favicon.svg', 'apple-touch-icon.png', 'RCSD-calculator.css', 'RCSD-calculator.js', 'RCSD-bahasa.js', 'gulir.js'];
+const files = ['index.html', 'favicon.svg', 'apple-touch-icon.png', 'RCSD-calculator.css', 'RCSD-calculator.js', 'RCSD-bahasa.js', 'gulir.js', 'changelog'];
 
 rmSync('dist', { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
