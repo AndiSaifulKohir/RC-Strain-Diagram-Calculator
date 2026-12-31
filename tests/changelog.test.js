@@ -25,3 +25,9 @@ test('changelog: versinya berurutan tanpa celah di tiap minor', () => {
     }
   }
 });
+
+test('changelog: versi sekarang sudah punya entri', () => {
+  const versi = readFileSync(path.join(__dirname, '../CHANGELOG.md'), 'utf8').match(/^## \[(\d+\.\d+\.\d+)\]/m)[1];
+  const [, terbaru] = halaman.match(/<h3>(?:[\d.]+–)?([\d.]+)<\/h3>/);
+  assert.equal(terbaru, versi, 'tambah entri ID + EN di changelog/index.html');
+});
